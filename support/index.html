@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Підтримка · Club Manager</title>
+<meta name="description" content="Як написати розробнику Club Manager, як встановити застосунок і відповіді на часті питання: резервна копія, новий телефон, видалення гравця, нагадування, фон емблеми, шаблон для ШІ. Українською та англійською.">
+<link rel="canonical" href="https://ipolihas.github.io/support/">
+<style>
+  :root {
+    color-scheme: light dark;
+    --ink: #191C20; --muted: #44474E; --navy: #15335E; --gold: #7D5F00;
+    --bg: #F9F9FF; --panel: #EDF0F8; --line: #C4C6D0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #E0E2EC; --muted: #C4C6D0; --navy: #A9C7FF; --gold: #E8C349; --bg: #101720; --panel: #1A2230; --line: #44474E; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; color: var(--navy); }
+  h2 { font-size: 20px; line-height: 1.3; margin: 36px 0 8px; color: var(--navy); }
+  h3 { font-size: 17px; line-height: 1.35; margin: 26px 0 6px; }
+  h1, h2, h3 { scroll-margin-top: 16px; }
+  p { margin: 8px 0; }
+  .meta { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+  .toc { background: var(--panel); border-radius: 12px; padding: 12px 16px; margin: 16px 0 8px; font-size: 15px; }
+  .toc ol { margin: 6px 0 0; padding-left: 24px; }
+  .toc ul { margin: 2px 0 4px; padding-left: 18px; }
+  .toc li { margin: 2px 0; }
+  .note { background: var(--panel); border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; padding: 10px 14px; margin: 12px 0; }
+  .note p { margin: 4px 0; }
+  hr { border: 0; border-top: 2px solid var(--gold); margin: 48px 0; }
+  a { color: var(--navy); overflow-wrap: anywhere; }
+  code { font: 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 4px 0; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+
+<div id="uk">
+<h1>Підтримка Club Manager</h1>
+<p class="meta">Редакція від 13 грудня 2026 року · для Club Manager 0.9.3 і новіших версій<br>
+<a href="#en" lang="en">English version below</a></p>
+
+<nav class="toc" aria-label="Зміст">
+<strong>Зміст</strong>
+<ol>
+  <li><a href="#uk-contact">Як написати розробнику</a></li>
+  <li><a href="#uk-install">Як встановити Club Manager</a></li>
+  <li><a href="#uk-faq">Часті питання</a>
+    <ul>
+      <li><a href="#uk-backup">Резервна копія і відновлення</a></li>
+      <li><a href="#uk-new-phone">Новий телефон</a></li>
+      <li><a href="#uk-screen-lock">Чому копії в Google потрібне блокування екрана</a></li>
+      <li><a href="#uk-delete-or-left">Видалити гравця чи «Вибув з клубу…»</a></li>
+      <li><a href="#uk-erase">Як стерти всі дані</a></li>
+      <li><a href="#uk-reminders">Нагадування запізнюються або не приходять</a></li>
+      <li><a href="#uk-badge">Як прибрати фон з емблеми</a></li>
+      <li><a href="#uk-ai">Шаблон для ШІ</a></li>
+      <li><a href="#uk-offline">Де зберігаються дані і чому без інтернету</a></li>
+    </ul>
+  </li>
+  <li><a href="#security">Повідомити про вразливість</a></li>
+  <li><a href="#uk-docs">Документи</a></li>
+</ol>
+</nav>
+
+<h2 id="uk-contact">1. Як написати розробнику</h2>
+<p>Найпростіше — із самого застосунку: відкрийте Налаштування (емблема вашого клубу з шестернею вгорі праворуч на будь-якій вкладці) → «Допомога і про застосунок» → «Написати розробнику». Відкриється ваша пошта з листом на адресу розробника, у якому вже вказано версію застосунку (назву й номер збірки), версію Android і рівень API, виробника й модель телефона та мову застосунку. Даних команди й гравців у листі немає. Лист піде, лише коли ви його надішлете, і перед цим у ньому можна змінити що завгодно.</p>
+<p>Або напишіть самі на <a href="mailto:ivpolihas@gmail.com">ivpolihas@gmail.com</a>. Розробник — трейдер за правом ЄС і Великої Британії, тож його поштову адресу й телефон з 1 березня 2027 року показує Google Play на сторінці застосунку.</p>
+
+<h3>Що написати в листі</h3>
+<ul>
+  <li>що сталося і що ви очікували побачити;</li>
+  <li>як це повторити: що ви робили і на якому екрані;</li>
+  <li>версію застосунку — її видно в Налаштуваннях, у рядку «Допомога і про застосунок»;</li>
+  <li>модель телефона й версію Android, якщо пишете не із застосунку;</li>
+  <li>знімок екрана, якщо він допоможе, — але без імен гравців: замалюйте їх або зніміть екран там, де їх не видно.</li>
+</ul>
+<div class="note">
+<p><strong>Не надсилайте даних гравців і файлів резервної копії.</strong> Щоб розібратися з проблемою, розробнику не потрібні імена, дати народження, позначки травм чи фото. Файл копії містить дані всієї команди й не зашифрований. Якщо такі дані все ж надійшли, розробник використає їх лише для відповіді на ваше звернення і видалить не пізніше ніж через 30 днів після його закриття.</p>
+</div>
+
+<h3>Коли чекати відповіді</h3>
+<p>Зазвичай розробник відповідає протягом 7 днів. На запити щодо персональних даних — протягом місяця, але не пізніше ніж через 30 календарних днів після отримання запиту. Підтримка безкоштовна. Листи зберігаються 12 місяців після закриття звернення, а потім видаляються; докладніше — у <a href="https://ipolihas.github.io/privacy/#uk-developer">Політиці конфіденційності</a>.</p>
+
+<h2 id="uk-install">2. Як встановити Club Manager</h2>
+<p>Потрібен телефон з Android 8.0 або новішим.</p>
+<ul>
+  <li><strong>Google Play.</strong> Зараз Club Manager проходить закрите тестування, тому в пошуку Google Play його ще не знайти. Щоб стати тестувальником, напишіть розробнику й укажіть адресу Google-акаунта, з яким ви заходите в Google Play на телефоні. Розробник додасть вас до тестувальників і надішле посилання. Відкрийте його на телефоні, погодьтеся стати тестувальником і встановіть застосунок з Google Play. Оновлення приходитимуть звідти ж, як для будь-якого застосунку.</li>
+  <li><strong>Для всіх</strong> Club Manager з'явиться в Google Play пізніше. Тоді посилання буде на <a href="https://ipolihas.github.io/">головній сторінці</a> цього сайту.</li>
+  <li><strong>Файл APK.</strong> Кожну версію розробник також викладає файлом APK на GitHub. Репозиторій закритий, тож файл можна отримати лише від розробника — попросіть його листом. APK підписано тим самим ключем, що й версію в Google Play, тому одна встановлюється поверх іншої, а дані лишаються. Перш ніж перевстановлювати, однаково зробіть резервну копію у файл.</li>
+</ul>
+<p>Не встановлюйте Club Manager з інших сайтів чи з файлів, які вам переслали інші люди: такий файл може бути змінений.</p>
+
+<h2 id="uk-faq">3. Часті питання</h2>
+
+<h3 id="uk-backup">Як зробити резервну копію і відновити з неї дані?</h3>
+<p>Дані Club Manager зберігаються на вашому телефоні (і, можливо, у зашифрованій копії Android у вашому Google-акаунті — про неї нижче), а розробник не може їх відновити. Якщо телефон загубиться чи зламається, дані врятує тільки копія.</p>
+<p><strong>Зробити копію:</strong> Налаштування → «Резервна копія», а далі:</p>
+<ul>
+  <li>«Надіслати копію» готує файл і питає «Куди надіслати копію?». Надішліть його собі: на свою пошту, на Google Диск чи в чат із самим собою в месенджері. Ця кнопка є й просто на картці «Резервна копія» в Налаштуваннях;</li>
+  <li>«Зберегти у файл» — ви самі вибираєте, куди його покласти: у теку на телефоні чи на Google Диск.</li>
+</ul>
+<p>Копія — це один файл ZIP: уся база (гравці, матчі, тренування, явка, оплата), фото гравців, емблеми й налаштування телефона — вигляд, тема, нагадування й фінанси. <strong>Файл не зашифрований:</strong> хто його отримає, побачить усі дані. Тримайте його в особистому місці й не надсилайте в чат команди.</p>
+<p>Робіть копію після кожного ігрового дня чи хоча б раз на тиждень, а також перед перевстановленням застосунку чи заміною телефона. У Налаштуваннях видно, коли зроблено останню копію і куди її надіслано.</p>
+<p><strong>Відновити дані:</strong> Налаштування → «Резервна копія» → «Відновити з копії» і виберіть файл. Застосунок спершу перевірить його й покаже назву клубу, дату копії, скільки в ній гравців, матчів і тренувань і чи прийдуть із нею налаштування. Після підтвердження <strong>усі поточні дані замінюються даними з копії</strong>, і застосунок перезапускається. Якщо відновити не вдасться, застосунок поверне дані, що були до відновлення. На першому екрані щойно встановленого застосунку для цього є кнопка «У мене є резервна копія».</p>
+<p>Копію, зроблену новішою версією Club Manager, відкриє лише така сама або новіша версія. Якщо застосунок не приймає файл через версію, спершу оновіть Club Manager у Google Play.</p>
+
+<h3 id="uk-new-phone">Як перенести дані на новий телефон?</h3>
+<p>Найнадійніше — файлом копії:</p>
+<ol>
+  <li>На старому телефоні: Налаштування → «Резервна копія» → «Надіслати копію». Надішліть файл собі так, щоб відкрити його на новому телефоні: на пошту чи на Google Диск.</li>
+  <li>На новому телефоні встановіть Club Manager (розділ 2) і завантажте файл копії.</li>
+  <li>На першому екрані застосунку натисніть «У мене є резервна копія» і виберіть файл. Якщо ви вже почали налаштовувати команду, те саме робить Налаштування → «Резервна копія» → «Відновити з копії».</li>
+</ol>
+<p>Android може перенести дані й сам:</p>
+<ul>
+  <li><strong>З телефона на телефон</strong>, коли ви налаштовуєте новий телефон і копіюєте дані зі старого кабелем чи бездротово. Для Club Manager це працює на Android 9 і новіших. Чи переносить ваш спосіб перенесення дані застосунків, залежить від телефонів, тож про всяк випадок зробіть і копію у файл.</li>
+  <li><strong>З копії в Google</strong>, якщо вона є (див. наступне питання). Коли ви встановите Club Manager на новому телефоні з тим самим Google-акаунтом, Android може повернути дані з неї. Android оновлює цю копію приблизно раз на добу, тож найсвіжіших змін у ній може не бути.</li>
+</ul>
+<p>З телефона на Android 8 дані можна перенести лише файлом копії.</p>
+
+<h3 id="uk-screen-lock">Чому для копії в Google потрібне блокування екрана?</h3>
+<p>Android уміє сам копіювати дані застосунків у Google-акаунт власника телефона. У Club Manager зберігаються дані гравців, зокрема позначки травм, а це дані про здоров'я. Тому Club Manager дозволяє таку копію, лише коли Android шифрує її наскрізно.</p>
+<p>Наскрізне шифрування Android вмикає на Android 9 і новіших, якщо на телефоні встановлено блокування екрана — PIN-код, графічний ключ чи пароль. Ключ шифрування пов'язаний із цим блокуванням, тож прочитати копію не можуть ні Google, ні розробник.</p>
+<ul>
+  <li><strong>Без блокування екрана, а також на Android 8, копії Club Manager у Google немає зовсім.</strong> Бережіть дані файлом копії.</li>
+  <li>Щоб копія з'явилася, поставте блокування екрана й перевірте, що резервне копіювання Google на телефоні ввімкнене. Шукайте його в налаштуваннях Android, у розділі «Google» або «Система» → «Резервне копіювання»; назви залежать від телефона.</li>
+  <li>Android робить копію приблизно раз на добу, коли телефон не використовується й підключений до Wi-Fi (або до мобільного інтернету, якщо ви це дозволили), і зберігає лише останню.</li>
+  <li>Для одного застосунку Android зберігає в Google не більше 25 МБ. Якщо даних Club Manager більше — наприклад, через багато фото, — Android не робить нових копій у Google, доки їх не стане менше; попередня копія, якщо вона була, лишається і може повернутися на новому телефоні.</li>
+  <li>Перенесення з телефона на телефон під час налаштування нового телефона не проходить через Google, тому працює й без шифрування.</li>
+</ul>
+<p>Копія в Google не замінює вашої власної копії у файл.</p>
+
+<h3 id="uk-delete-or-left">Видалити гравця чи позначити «Вибув з клубу…»?</h3>
+<p><strong>Гравець пішов з команди — позначте «Вибув з клубу…».</strong> Відкрийте картку гравця (вкладка «Гравці» → гравець), у розділі «У клубі» натисніть «Вибув з клубу…» і виберіть дату. З цього дня гравець не рахується в явці, не пропонується в склади й не з'являється в списках для відмітки. Усе, що було до цієї дати, — матчі, голи, явка, статистика — лишається. Якщо гравець повернеться, натисніть «Повернувся в клуб…». Помилилися з датою — «Скасувати останню зміну».</p>
+<p><strong>Видалити гравця — це назавжди.</strong> Кнопка з кошиком угорі картки гравця. Після підтвердження гравець одразу зникає разом з усіма своїми записами: явкою, оцінками, місцями в складах, історією в клубі, оплатою й розрахунками. Голи й картки в матчах лишаються, але без імені, тож рахунки матчів не змінюються. Скасувати видалення не можна. Повернути гравця можна хіба що відновленням з копії, зробленої раніше, а воно замінить усі дані.</p>
+<p>Видаляйте гравця, якщо його внесли помилково або якщо він попросив видалити свої дані. Якщо він просто пішов, а його історія ще потрібна команді, позначте «Вибув з клубу…», а коли історія стане непотрібною — видаліть.</p>
+
+<h3 id="uk-erase">Як стерти всі дані?</h3>
+<p>Налаштування → «Резервна копія» → «Стерти всі дані» (останній рядок) і підтвердьте. Скасувати стирання не можна, тож, якщо дані можуть знадобитися, спершу збережіть копію у файл чи надішліть її собі.</p>
+<p><strong>Що стирається:</strong> усі гравці, матчі, тренування, явка, оплата, фото, емблеми, файли, підготовлені для надсилання, кеш і налаштування (нагадування, вигляд і тема, фінанси, показані підказки, дата останньої копії). Нагадування зникають і зі шторки. Потім застосунок перезапускається й відкривається, як щойно встановлений, — з майстром першого запуску. Якщо якийсь файл стерти не вдалося, після перезапуску застосунок скаже «Дані стерто не повністю» — тоді спробуйте стерти ще раз.</p>
+<p><strong>Що лишається:</strong></p>
+<ul>
+  <li>кілька службових позначок без даних команди: скільки разів застосунок просив дозволу на сповіщення, чи Android його колись давав, і позначки двох разових виправлень даних, щоб вони не запускалися вдруге над даними з копії;</li>
+  <li>файли, які ви вже зберегли чи надіслали, — копії, звіти, картинки, PDF. Видаліть їх самі там, де вони лежать: у «Завантаженнях», на диску, у чатах;</li>
+  <li>копія в Google, якщо вона є. Вона лишається, доки Android не зробить нову, вже без стертих даних. Керувати копіями можна в налаштуваннях Google на телефоні.</li>
+</ul>
+<p>Якщо видалити застосунок з телефона, теж зникне все, що він там зберігав. Остання копія в Google при цьому лишається, і якщо встановити Club Manager знову з тим самим Google-акаунтом, Android може повернути з неї дані.</p>
+
+<h3 id="uk-reminders">Чому нагадування запізнюються або не приходять?</h3>
+<p>Club Manager нагадує про дві речі: «Склад на матч» — напередодні матчу о 19:00, якщо склад ще не зібрано, і «Явка на тренуванні» — за годину до кожного тренування. З 22:00 до 07:00 нагадування приходять без звуку. Вмикають їх тут: Налаштування → «Нагадування».</p>
+<p><strong>Затримка до 10 хвилин — це нормально.</strong> Щоб берегти батарею, застосунок просить Android розбудити його протягом 10 хвилин після потрібного часу: раніше нагадування не прийде, а трохи пізніше — може. Якщо телефон довго лежить нерухомо з вимкненим екраном, Android переходить у глибокий сон і може відкласти нагадування довше — до свого наступного пробудження чи доки ви не ввімкнете екран.</p>
+<p><strong>Якщо нагадувань немає зовсім або вони дуже запізнюються:</strong></p>
+<ol>
+  <li>Відкрийте Налаштування → «Нагадування». Якщо там написано, що Android блокує сповіщення, натисніть «Дозволити» або перейдіть у «Сповіщення в налаштуваннях Android» і ввімкніть їх для Club Manager.</li>
+  <li>Зніміть обмеження батареї для Club Manager: у налаштуваннях Android відкрийте «Застосунки» → Club Manager → «Батарея» (на деяких телефонах — «Використання батареї») і виберіть «Без обмежень».</li>
+  <li>Деякі виробники ще й самі присипляють застосунки, щоб берегти батарею:
+    <ul>
+      <li>Samsung — перевірте в налаштуваннях батареї (обмеження використання у фоні), чи немає Club Manager серед застосунків, які телефон присипляє, і за потреби додайте його до тих, що ніколи не присипляються;</li>
+      <li>Xiaomi, Redmi, POCO — у налаштуваннях застосунку ввімкніть «Автозапуск», а в розділі економії заряду виберіть «Без обмежень»;</li>
+      <li>Huawei, Honor — у налаштуваннях батареї, у розділі запуску застосунків, дозвольте Club Manager запускатися автоматично й працювати у фоні.</li>
+    </ul>
+    Назви пунктів залежать від моделі й версії Android. Покрокові інструкції для різних виробників (англійською) зібрано на незалежному сайті <a href="https://dontkillmyapp.com/">dontkillmyapp.com</a>.</li>
+  <li>Не зупиняйте Club Manager примусово (кнопкою примусової зупинки в налаштуваннях застосунку) і не прибирайте його «очищувачами» пам'яті: після цього Android не будить застосунок, доки ви його не відкриєте.</li>
+  <li>Після перезавантаження телефона Club Manager сам знову ставить нагадування. Якщо на вашому телефоні цього не стається, відкрийте застосунок один раз — він поставить їх знову.</li>
+</ol>
+<p>Club Manager не просить вимкнути для нього оптимізацію батареї: Google Play дозволяє таке прохання лише застосункам, які без цього не можуть виконувати свою головну функцію. Зняти обмеження вручну корисно проти присипляння, яке додає виробник, але від глибокого сну Android це не рятує: Android однаково може відкласти нагадування.</p>
+
+<h3 id="uk-badge">Як прибрати фон з емблеми?</h3>
+<p>Емблему — свого клубу чи суперника — застосунок готує на самому телефоні, без інтернету: картинка нікуди не надсилається. Він повертає її рівно, зменшує до 1024 пікселів за довшою стороною, якщо вона більша, і пробує прибрати однотонний світлий фон, наприклад білий. Фон прибирається, лише коли застосунок певен, що не зачепить самої емблеми. Картинку з фоном застосунок зберігає поруч із вирізаною, тож вигляд можна будь-коли перемкнути. Поки емблема готується, на ній крутиться коліщатко.</p>
+<p><strong>Емблема вашого клубу:</strong> Налаштування → картка клубу вгорі (на ній назва вашого клубу, а поки ви її не змінили — «Мій клуб») → сторінка «Клуб». Торкніться кола з емблемою чи кнопки «Додати емблему»; коли емблема вже є, кнопка зветься «Змінити емблему» й пропонує «Змінити» чи «Видалити».</p>
+<ul>
+  <li>Під емблемою — перемикач «З фоном | Без фону». Вибір діє одразу: натискати «Зберегти» не треба.</li>
+  <li>Під перемикачем видно, як емблема виглядатиме на світлій і темній темі та на табло: «Світла», «Темна», «Табло».</li>
+  <li>Якщо застосунок сумнівається — тінь, смуги, темне чи кольорове поле, — емблема лишається з фоном, а під перемикачем написано «Фон можна прибрати». Виберіть «Без фону», якщо так краще.</li>
+  <li>На кроці «Ваш клуб» у майстрі першого запуску є такий самий перемикач, але без попереднього перегляду. Там вибрана емблема і її вигляд стають емблемою клубу, коли ви натиснете «Далі»; якщо пропустите крок, повернетеся назад чи вийдете з майстра, лишиться попередня.</li>
+</ul>
+<p><strong>Емблеми суперників:</strong> Налаштування → картка клубу → «Клуб» → «Емблеми суперників». На сторінці «Суперники» — команди, з якими ви грали.</p>
+<ul>
+  <li>Торкніться команди. Якщо емблеми ще немає, відкриється вибір картинки («Додати емблему»), а якщо є — меню: «Змінити емблему», «Показати без фону» чи «Показати з фоном», «Прибрати емблему».</li>
+  <li>Те саме меню відкривається з емблеми суперника на табло у звіті матчу.</li>
+  <li>Після вибору емблеми суперника внизу екрана з'являється «Фон прибрано» з кнопкою «Повернути» або, коли застосунок сумнівається, «Фон можна прибрати» з кнопкою «Прибрати».</li>
+</ul>
+<p><strong>Емблеми, збережені до версії 0.9.3,</strong> без вашого дотику фону не втрачають. Зі старої емблеми клубу фон прибирає «Без фону», зі старої емблеми суперника — «Показати без фону». Поки серед суперників є такі емблеми, угорі сторінки «Суперники» стоїть рядок «Прибрати фон з емблем · N». Він прибирає фон з усіх них разом, але лише там, де застосунок певен, і каже, зі скількох прибрав; «Повернути» одним дотиком повертає фон усім цим емблемам.</p>
+<p>Найкраще підходить картинка із сайту клубу чи знімок екрана, обрізаний по краях емблеми. Якщо фон не однотонний — фото, градієнт, візерунок, — автоматично його не прибрати: «Без фону» неактивний, а під перемикачем написано, що робити. Виріжте емблему в галереї телефона, якщо вона це вміє (вирізати об'єкт з фото можна на багатьох телефонах), збережіть вирізану картинку й виберіть її в Club Manager.</p>
+<p>Картинку, яку телефон не відкриває, — наприклад, SVG чи фото, що лежить лише в хмарі, коли немає інтернету, — застосунок не бере й каже: «Не вдалося відкрити цю картинку. Виберіть іншу — PNG або JPG.» Якщо телефон не відкриває картинки старої емблеми клубу, на сторінці «Клуб» замість перемикача написано «Картинку емблеми не вдалося відкрити. Змініть емблему.»</p>
+
+<h3 id="uk-ai">Що таке шаблон для ШІ і що в ньому є?</h3>
+<p>Протокол матчу у форматі федерації Club Manager читає сам: скопіюйте протокол, відкрийте вкладку «Матчі», натисніть угорі значок «Імпорт протоколу» (якщо матчів ще немає — «Вставити протокол федерації»), а тоді «Вставити з буфера». Шаблон для ШІ потрібен для протоколів в іншому форматі: сервіс штучного інтелекту, наприклад ChatGPT, перепише такий протокол у формат, який розуміє застосунок.</p>
+<p><strong>Як ним користуватися:</strong> «Матчі» → «Імпорт протоколу» → «Протокол в іншому форматі?» → «Скопіювати шаблон для ШІ». Вставте шаблон у чат сервісу ШІ, додайте після нього протокол, скопіюйте відповідь і у вікні імпорту в Club Manager натисніть «Вставити з буфера». Перевірте, чи все перенеслося правильно.</p>
+<p><strong>Що в шаблоні:</strong></p>
+<ul>
+  <li>інструкція для ШІ, як переписати протокол;</li>
+  <li>назва вашого клубу;</li>
+  <li>прізвища й імена гравців із заявки поточного сезону — щоб ШІ записав їх так само, як у застосунку;</li>
+  <li>вигаданий приклад матчу.</li>
+</ul>
+<p>Дат народження, фото, номерів, позначок травм, оцінок і сум у шаблоні немає.</p>
+<div class="note">
+<p>Сервіс ШІ отримає назву клубу й імена гравців і оброблятиме їх за своїми правилами, можливо, за межами України. Перевірте в його налаштуваннях, чи не використовує він ваші чати для навчання, і вимкніть це, якщо можна. Якщо гравці проти, не користуйтеся шаблоном і вносьте матч вручну. Сам Club Manager до сервісів ШІ не підключається: шаблон ви копіюєте і вставляєте самі.</p>
+</div>
+
+<h3 id="uk-offline">Де зберігаються дані і чому застосунку не потрібен інтернет?</h3>
+<p>Усі дані — у приватному сховищі Club Manager на вашому телефоні. Інші застосунки туди доступу не мають, а сучасні телефони ще й шифрують свою пам'ять. Сервера в Club Manager немає, і розробник ваших даних не бачить.</p>
+<p>Інтернет застосунку просто не потрібен: склади, явка, статистика, картинки й PDF створюються на самому телефоні. Тому в Club Manager немає навіть дозволу на доступ до інтернету, а без нього Android не пускає застосунок у мережу — сам він нічого нікуди не надішле. Реклами, аналітики, облікових записів і вбудованих звітів про збої теж немає. Оновлення завантажує Google Play, а не сам застосунок.</p>
+<p>Дані залишають телефон, лише коли ви самі ними ділитеся — картинкою, PDF-заявкою, звітом, файлом копії чи шаблоном для ШІ, — а також у копії Android у вашому Google-акаунті, якщо вона є.</p>
+<p>Про збої розробник дізнається з ваших листів і зі звітів без імен і контактів, які Google Play показує в розділі Android vitals. Ці звіти збирає Android, а не Club Manager, і лише з телефонів, власники яких дозволили надсилати Google діагностичні дані.</p>
+<p>Дозволів, які стосуються телефона, у Club Manager лише два:</p>
+<ul>
+  <li><strong>сповіщення</strong> — для нагадувань; на Android 13 і новіших застосунок просить цей дозвіл, коли ви вмикаєте нагадування;</li>
+  <li><strong>запуск після ввімкнення телефона</strong> — щоб після перезавантаження знову поставити нагадування. Окремо про нього Android не питає.</li>
+</ul>
+<p>Ще один, службовий, додає бібліотека Android (androidx): <code>com.ivpolihas.clubmanager.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>. Ним застосунок захищає власні внутрішні сигнали від інших застосунків. Доступу ні до чого на телефоні він не дає, і Android про нього не питає, але Google Play може показати його серед дозволів.</p>
+<p>Фото й файли застосунок бачить лише ті, які ви самі виберете. Доступу до галереї, камери, контактів і місцезнаходження в нього немає. Докладно — у <a href="https://ipolihas.github.io/privacy/">Політиці конфіденційності</a>.</p>
+
+<h2 id="security">4. Повідомити про вразливість</h2>
+<p>Знайшли проблему безпеки в Club Manager чи на цьому сайті — наприклад, спосіб, яким інший застосунок може прочитати дані Club Manager, чи підроблений файл копії, що під час відновлення робить більше, ніж просто повертає дані? Напишіть на <a href="mailto:ivpolihas@gmail.com?subject=Security">ivpolihas@gmail.com</a> з темою «Security» і не публікуйте подробиць, доки проблему не виправлено.</p>
+<ul>
+  <li>Опишіть, що не так і як це повторити, версію застосунку й модель телефона.</li>
+  <li>Розробник підтвердить отримання протягом 7 днів, перевірить проблему й напише, чи підтверджує її; виправлення підтвердженої вразливості вийде в найближчому оновленні.</li>
+  <li>Виправлення виходять лише для останньої версії — у Google Play або файлом APK останньої версії, який надсилає розробник.</li>
+  <li>Винагород за знайдені вразливості немає. Якщо захочете, розробник подякує вам у примітках до оновлення.</li>
+  <li>Вразливістю не вважаються незашифрований файл резервної копії (так задумано, і про це сказано в Політиці конфіденційності) і проблеми, для яких потрібен чужий розблокований телефон чи root-доступ.</li>
+</ul>
+<p>Контакт для таких повідомлень є й у файлі <a href="https://ipolihas.github.io/.well-known/security.txt">security.txt</a>. <a href="#en-security" lang="en">In English below</a>.</p>
+
+<h2 id="uk-docs">5. Документи</h2>
+<ul>
+  <li><a href="https://ipolihas.github.io/privacy/">Політика конфіденційності</a> — які дані зберігає застосунок, коли вони залишають телефон, ваші права;</li>
+  <li><a href="https://ipolihas.github.io/terms/">Умови використання</a>;</li>
+  <li><a href="https://ipolihas.github.io/coach-privacy/">Пам'ятка тренеру</a> — як законно вести дані гравців, із шаблонами згоди.</li>
+</ul>
+<p>Club Manager розробляє ФОП Полігас Іван Миколайович, Україна · <a href="mailto:ivpolihas@gmail.com">ivpolihas@gmail.com</a></p>
+<p>Основна версія цієї сторінки — українська; англійська їй відповідає.</p>
+</div>
+
+<hr>
+
+<div id="en" lang="en">
+<h1>Club Manager Support</h1>
+<p class="meta">Edition of 13 December 2026 · for Club Manager 0.9.3 and later<br>
+<a href="#uk" lang="uk">Українська версія вище</a></p>
+
+<nav class="toc" aria-label="Contents">
+<strong>Contents</strong>
+<ol>
+  <li><a href="#en-contact">How to reach the developer</a></li>
+  <li><a href="#en-install">How to install Club Manager</a></li>
+  <li><a href="#en-faq">Frequent questions</a>
+    <ul>
+      <li><a href="#en-backup">Backup and restore</a></li>
+      <li><a href="#en-new-phone">A new phone</a></li>
+      <li><a href="#en-screen-lock">Why the Google backup needs a screen lock</a></li>
+      <li><a href="#en-delete-or-left">Delete a player or mark “Left the club…”</a></li>
+      <li><a href="#en-erase">How to erase all data</a></li>
+      <li><a href="#en-reminders">Reminders come late or not at all</a></li>
+      <li><a href="#en-badge">How to remove a badge's background</a></li>
+      <li><a href="#en-ai">The AI template</a></li>
+      <li><a href="#en-offline">Where the data lives and why there is no internet</a></li>
+    </ul>
+  </li>
+  <li><a href="#en-security">Reporting a vulnerability</a></li>
+  <li><a href="#en-docs">Documents</a></li>
+</ol>
+</nav>
+
+<h2 id="en-contact">1. How to reach the developer</h2>
+<p>The easiest way is from the app itself: open Settings (your club's badge with a gear, top right on any tab) → “Help and about” → “Write to the developer”. Your own mail app opens with a message to the developer that already holds the app version (name and build number), the Android version and API level, the phone maker and model, and the app language. There is no team or player data in it. The message goes only when you send it, and before that you can change anything in it.</p>
+<p>Or e-mail the developer directly at <a href="mailto:ivpolihas@gmail.com">ivpolihas@gmail.com</a>. The developer is a trader under EU and UK law, so from 1 March 2027 Google Play shows the developer's postal address and phone number on the app's page.</p>
+
+<h3>What to put in the message</h3>
+<ul>
+  <li>what happened and what you expected to see;</li>
+  <li>how to make it happen again: what you did and on which screen;</li>
+  <li>the app version — Settings shows it on the “Help and about” line;</li>
+  <li>the phone model and Android version, if you are not writing from the app;</li>
+  <li>a screenshot, if it helps — but without players' names: cover them, or take the screenshot where they are not shown.</li>
+</ul>
+<div class="note">
+<p><strong>Do not send players' data or backup files.</strong> The developer needs no names, dates of birth, injury marks or photos to sort out a problem. A backup file holds the whole team's data and is not encrypted. If such data arrives all the same, the developer uses it only to answer your request and deletes it no later than 30 days after the request is closed.</p>
+</div>
+
+<h3>When to expect an answer</h3>
+<p>The developer usually answers within 7 days. Requests about personal data are answered within a month, and no later than 30 calendar days after the request arrives. Support is free. E-mails are kept for 12 months after the request is closed and then deleted; see the <a href="https://ipolihas.github.io/privacy/#en-developer">privacy policy</a> for more.</p>
+
+<h2 id="en-install">2. How to install Club Manager</h2>
+<p>You need a phone with Android 8.0 or later.</p>
+<ul>
+  <li><strong>Google Play.</strong> Club Manager is in closed testing now, so a search on Google Play will not find it yet. To become a tester, write to the developer with the address of the Google account you use for Google Play on your phone. The developer adds you to the testers and sends you a link. Open it on the phone, agree to become a tester and install the app from Google Play. Updates then come from there, as for any app.</li>
+  <li><strong>For everyone</strong>, Club Manager will come to Google Play later. The link will then be on the <a href="https://ipolihas.github.io/">home page</a> of this site.</li>
+  <li><strong>The APK file.</strong> The developer also puts each version on GitHub as an APK file. The repository is private, so the file can only be had from the developer — ask by e-mail. The APK is signed with the same key as the Google Play version, so either one installs over the other and the data stays. Before reinstalling, make a backup to a file all the same.</li>
+</ul>
+<p>Do not install Club Manager from other websites or from files other people have passed on to you: such a file may have been altered.</p>
+
+<h2 id="en-faq">3. Frequent questions</h2>
+
+<h3 id="en-backup">How do I make a backup and restore data from it?</h3>
+<p>Club Manager keeps the data on your phone (and possibly in Android's encrypted copy in your Google account — see below), and the developer cannot bring it back. If the phone is lost or broken, only a backup saves the data.</p>
+<p><strong>To make a backup:</strong> go to Settings → “Backup”, then:</p>
+<ul>
+  <li>“Send a backup” prepares the file and asks “Where should the backup go?”. Send it to yourself — to your own e-mail, to Google Drive, or to a chat with yourself in a messenger. The same button is right on the “Backup” card in Settings;</li>
+  <li>“Save to a file”: you choose where it goes — a folder on the phone or Google Drive.</li>
+</ul>
+<p>A backup is a single ZIP file: the whole database (players, matches, trainings, attendance, pay), player photos, badges and the phone's settings — appearance, theme, reminders and finances. <strong>The file is not encrypted:</strong> anyone who gets it can see all the data. Keep it somewhere private and do not send it to the team chat.</p>
+<p>Make a backup after every match day, or at least once a week, and also before reinstalling the app or changing phones. Settings shows when the last backup was made and where it was sent.</p>
+<p><strong>To restore:</strong> go to Settings → “Backup” → “Restore from backup” and pick the file. The app checks the file first and shows the club name, the backup date, how many players, matches and trainings it holds, and whether its settings come with it. Once you confirm, <strong>all current data is replaced with the data from the backup</strong> and the app restarts. If the restore fails, the app brings back the data it had before. A freshly installed app offers the same on its first screen: “I have a backup”.</p>
+<p>A backup made by a newer version of Club Manager can only be opened by the same or a newer version. If the app refuses a file because of its version, update Club Manager on Google Play first.</p>
+
+<h3 id="en-new-phone">How do I move my data to a new phone?</h3>
+<p>The most reliable way is a backup file:</p>
+<ol>
+  <li>On the old phone: Settings → “Backup” → “Send a backup”. Send the file to yourself somewhere you can open it on the new phone — e-mail or Google Drive.</li>
+  <li>On the new phone, install Club Manager (section 2) and download the backup file.</li>
+  <li>On the app's first screen, tap “I have a backup” and pick the file. If you have already started setting up the team, Settings → “Backup” → “Restore from backup” does the same.</li>
+</ol>
+<p>Android can also move the data by itself:</p>
+<ul>
+  <li><strong>Phone to phone</strong>, when you set up the new phone and copy data from the old one by cable or wirelessly. For Club Manager this works on Android 9 and later. Whether your way of copying moves apps' data depends on the phones, so make a backup file as well, just in case.</li>
+  <li><strong>From the Google backup</strong>, if there is one (see the next question). When you install Club Manager on the new phone with the same Google account, Android can bring the data back from it. Android updates this backup about once a day, so the latest changes may not be in it.</li>
+</ul>
+<p>From a phone with Android 8, the data can only be moved with a backup file.</p>
+
+<h3 id="en-screen-lock">Why does the Google backup need a screen lock?</h3>
+<p>Android can copy apps' data to the phone owner's Google account by itself. Club Manager holds players' data, including injury marks, which are health data. That is why Club Manager allows this backup only when Android encrypts it end to end.</p>
+<p>Android turns end-to-end encryption on in Android 9 and later when the phone has a screen lock — a PIN, pattern or password. The encryption key is tied to that lock, so neither Google nor the developer can read the backup.</p>
+<ul>
+  <li><strong>Without a screen lock, and on Android 8, there is no Club Manager backup in Google at all.</strong> Keep your data safe with a backup file.</li>
+  <li>To get the Google backup, set a screen lock and check that Google backup is on. Look for it in Android's settings, under “Google” or “System” → “Backup”; the names depend on the phone.</li>
+  <li>Android backs up about once a day, when the phone is idle and on Wi-Fi (or on mobile data, if you allowed that), and keeps only the latest backup.</li>
+  <li>Android keeps no more than 25 MB per app in Google. If Club Manager's data is larger — with many photos, for example — Android makes no new Google backup until it shrinks below that; an earlier backup, if there was one, stays and can come back on a new phone.</li>
+  <li>Moving data phone to phone while setting up a new phone does not go through Google, so it works without encryption too.</li>
+</ul>
+<p>The Google backup does not replace your own backup file.</p>
+
+<h3 id="en-delete-or-left">Should I delete a player or mark them “Left the club…”?</h3>
+<p><strong>If a player has left the team, mark “Left the club…”.</strong> Open the player's card (the “Players” tab → the player), and in the “Club membership” section tap “Left the club…” and pick the date. From that day the player is not counted in attendance, not offered for lineups and not shown in the lists for marking. Everything before that date — matches, goals, attendance, statistics — stays. If the player comes back, tap “Returned to the club…”. Picked the wrong date? Use “Undo the latest change”.</p>
+<p><strong>Deleting a player is for good.</strong> It is the bin button at the top of the player's card. Once you confirm, the player disappears at once together with all their records: attendance, ratings, places in lineups, club history, pay and settlements. Goals and cards in matches stay, but without the name, so match scores do not change. A deletion cannot be undone. The only way back is restoring a backup made before it, and that replaces all the data.</p>
+<p>Delete a player who was entered by mistake or who has asked for their data to be deleted. If they simply left and the team still needs their history, mark “Left the club…”, and delete them once the history is no longer needed.</p>
+
+<h3 id="en-erase">How do I erase all data?</h3>
+<p>Settings → “Backup” → “Erase all data” (the last line), then confirm. Erasing cannot be undone, so if you might need the data, save a backup to a file or send it to yourself first.</p>
+<p><strong>What is erased:</strong> all players, matches, trainings, attendance, pay, photos, badges, files prepared for sending, the cache and the settings (reminders, appearance and theme, finances, tips already shown, the date of the last backup). Reminders also disappear from the notification shade. The app then restarts and opens as if freshly installed, with the first-run setup. If a file could not be erased, the app says “Not everything was erased” after the restart — then try erasing again.</p>
+<p><strong>What stays:</strong></p>
+<ul>
+  <li>a few technical marks without any team data: how many times the app has asked for the notification permission, whether Android ever granted it, and the marks of two one-off data fixes, so that they do not run again over data a backup brings back;</li>
+  <li>files you have already saved or sent — backups, reports, pictures, PDFs. Delete them yourself where they are: in Downloads, on a drive, in chats;</li>
+  <li>the Google backup, if there is one. It stays until Android makes a new one, without the erased data. You can manage backups in the Google settings on the phone.</li>
+</ul>
+<p>Uninstalling the app also removes everything it kept on the phone. The last Google backup stays, though, and if you install Club Manager again with the same Google account, Android can bring the data back from it.</p>
+
+<h3 id="en-reminders">Why do reminders come late or not at all?</h3>
+<p>Club Manager reminds you of two things: “Match line-up” — the evening before a match at 19:00, if the line-up is not complete yet — and “Training attendance” — an hour before each training. Between 22:00 and 07:00 reminders arrive silently. You turn them on in Settings → “Reminders”.</p>
+<p><strong>A delay of up to 10 minutes is normal.</strong> To save battery, the app asks Android to wake it within 10 minutes after the set time: a reminder never comes early, but it can come a little late. If the phone lies still with the screen off for a long time, Android goes into deep sleep and may hold the reminder longer — until it next wakes up or you turn the screen on.</p>
+<p><strong>If reminders do not come at all, or come very late:</strong></p>
+<ol>
+  <li>Open Settings → “Reminders”. If it says Android is blocking notifications, tap “Allow”, or open “Notifications in Android settings” and turn them on for Club Manager.</li>
+  <li>Lift the battery restrictions for Club Manager: in Android's settings, open Apps → Club Manager → Battery (on some phones, App battery usage) and choose Unrestricted.</li>
+  <li>Some makers also put apps to sleep on their own to save battery:
+    <ul>
+      <li>Samsung — in the battery settings (background usage limits), check that Club Manager is not among the apps the phone puts to sleep, and add it to the never sleeping apps if needed;</li>
+      <li>Xiaomi, Redmi, POCO — in the app's settings, turn Autostart on, and choose No restrictions under battery saver;</li>
+      <li>Huawei, Honor — in the battery settings, under app launch, let Club Manager start automatically and run in the background.</li>
+    </ul>
+    The names depend on the model and the Android version. The independent site <a href="https://dontkillmyapp.com/">dontkillmyapp.com</a> has step-by-step instructions for each maker.</li>
+  <li>Do not force-stop Club Manager (the Force stop button in the app's settings) and do not clear it away with memory cleaners: after that Android does not wake the app until you open it.</li>
+  <li>After the phone restarts, Club Manager sets its reminders again by itself. If that does not happen on your phone, open the app once and it will set them again.</li>
+</ol>
+<p>Club Manager does not ask you to turn battery optimisation off for it: Google Play allows that request only for apps that cannot do their main job without it. Lifting the restrictions by hand helps against the extra sleep a maker adds, but not against Android's deep sleep: Android can still hold a reminder back then.</p>
+
+<h3 id="en-badge">How do I remove a badge's background?</h3>
+<p>The app prepares a badge — your club's or an opponent's — on the phone itself, offline: the picture is not sent anywhere. It turns the picture upright, scales it down to at most 1024 pixels on the longer side and tries to remove a plain light background, such as white. The background comes off only when the app is sure it will not touch the badge itself. The app keeps the picture with its background next to the cut-out, so you can switch between the two at any time. While a badge is being prepared, a spinner turns over it.</p>
+<p><strong>Your club's badge:</strong> Settings → the club card at the top (it shows your club's name, “My Club” until you change it) → the “Club” page. Tap the circle with the badge or the “Add badge” button; once there is a badge, the button reads “Change badge” and offers “Change” or “Delete”.</p>
+<ul>
+  <li>Under the badge is the “With background | No background” switch. Your choice takes effect at once: there is nothing to save.</li>
+  <li>Under the switch you see how the badge looks on the light and dark themes and on the scoreboard: “Light”, “Dark”, “Scoreboard”.</li>
+  <li>If the app is in doubt — a shadow, stripes, a dark or coloured field — the badge keeps its background, and under the switch it says “The background can be removed”. Choose “No background” if you like it better.</li>
+  <li>The “Your club” step of the first-run setup has the same switch, without the previews. There the badge you picked and its look become the club's when you tap “Next”; skip the step, go back or leave the setup, and the earlier badge stays.</li>
+</ul>
+<p><strong>Opponents' badges:</strong> Settings → the club card → “Club” → “Opponents' badges”. The “Opponents” page lists the teams you have played.</p>
+<ul>
+  <li>Tap a team. With no badge yet, the picture picker opens (“Add a badge”); with a badge, a menu: “Change the badge”, “Show without background” or “Show with background”, “Remove the badge”.</li>
+  <li>The same menu opens from the opponent's badge on the scoreboard in a match report.</li>
+  <li>Once you pick an opponent's badge, “Background removed” with an “Undo” button appears at the bottom of the screen or, when the app is in doubt, “The background can be removed” with a “Remove” button.</li>
+</ul>
+<p><strong>Badges saved before version 0.9.3</strong> keep their background until you say otherwise. On an old club badge, “No background” removes it; on an old opponent's badge, “Show without background” does. While some opponents still have such badges, the “Opponents” page starts with a “Remove badge backgrounds · N” line. It removes the background from all of them at once, but only where the app is sure, and says how many it changed; “Undo” brings the background back to all of them in one tap.</p>
+<p>A picture from the club's website or a screenshot cropped to the edges of the badge works best. If the background is not plain — a photo, a gradient, a pattern — it cannot be removed automatically: “No background” is greyed out, and the text under the switch says what to do. Cut the badge out in your phone's gallery, if it can do that (many phones can cut an object out of a photo), save the cut-out picture and pick it in Club Manager.</p>
+<p>A picture the phone cannot open — an SVG, say, or a photo kept only in the cloud while there is no internet — is not taken: the app says “Couldn’t open this picture. Pick another one — PNG or JPG.” If the phone cannot open the picture of an old club badge, the “Club” page shows “The badge picture could not be opened. Change the badge.” in place of the switch.</p>
+
+<h3 id="en-ai">What is the AI template and what is in it?</h3>
+<p>Club Manager reads a match protocol in the federation format by itself: copy the protocol, open the “Matches” tab, tap the “Import protocol” icon at the top (with no matches yet, “Paste a federation protocol”), then “Paste from clipboard”. The AI template is for protocols in other formats: an artificial intelligence service, such as ChatGPT, rewrites such a protocol in the format the app understands.</p>
+<p><strong>How to use it:</strong> “Matches” → “Import protocol” → “A protocol in another format?” → “Copy the AI template”. Paste the template into the AI service's chat, add the protocol after it, copy the answer, and tap “Paste from clipboard” in Club Manager's import window. Check that everything came across correctly.</p>
+<p><strong>What the template holds:</strong></p>
+<ul>
+  <li>instructions telling the AI how to rewrite the protocol;</li>
+  <li>your club's name;</li>
+  <li>the surnames and first names of the players in the current season's squad, so that the AI writes them the same way as the app does;</li>
+  <li>a made-up example match.</li>
+</ul>
+<p>There are no dates of birth, photos, shirt numbers, injury marks, ratings or sums of money in the template.</p>
+<div class="note">
+<p>The AI service receives the club's name and the players' names and processes them under its own rules, possibly outside Ukraine. Check in its settings whether it uses your chats for training, and turn that off if you can. If the players object, do not use the template and enter the match by hand. Club Manager itself does not connect to any AI service: you copy and paste the template yourself.</p>
+</div>
+
+<h3 id="en-offline">Where does the data live, and why does the app not need the internet?</h3>
+<p>All the data is in Club Manager's private storage on your phone. Other apps cannot get in there, and modern phones also encrypt their storage. Club Manager has no server, and the developer does not see your data.</p>
+<p>The app simply does not need the internet: lineups, attendance, statistics, pictures and PDFs are all made on the phone itself. So Club Manager does not even have permission to access the internet, and without it Android keeps the app off the network — the app cannot send anything anywhere by itself. There are no ads, analytics, accounts or built-in crash reports either. Updates are downloaded by Google Play, not by the app.</p>
+<p>Data leaves the phone only when you share it yourself — as a picture, the PDF match sheet, a report, a backup file or the AI template — and in Android's backup in your Google account, if there is one.</p>
+<p>The developer learns about crashes from your e-mails and from reports without names or contacts that Google Play shows under Android vitals. Android collects those reports, not Club Manager, and only from phones whose owners have allowed sending diagnostic data to Google.</p>
+<p>Club Manager has only two permissions that concern the phone:</p>
+<ul>
+  <li><strong>notifications</strong>, for reminders; on Android 13 and later the app asks for it when you turn reminders on;</li>
+  <li><strong>starting after the phone is switched on</strong>, to set the reminders again after a restart. Android does not ask you about this one separately.</li>
+</ul>
+<p>One more, a technical one, is added by an Android library (androidx): <code>com.ivpolihas.clubmanager.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>. With it the app keeps its own internal signals away from other apps. It gives no access to anything on the phone and Android does not ask about it, but Google Play may list it among the permissions.</p>
+<p>The app sees only the photos and files you pick yourself. It has no access to your gallery, camera, contacts or location. The <a href="https://ipolihas.github.io/privacy/">privacy policy</a> has the details.</p>
+
+<h2 id="en-security">4. Reporting a vulnerability</h2>
+<p>Found a security problem in Club Manager or on this site — for example, a way for another app to read Club Manager's data, or a forged backup file that does more than bring data back when it is restored? Write to <a href="mailto:ivpolihas@gmail.com?subject=Security">ivpolihas@gmail.com</a> with the subject “Security”, and please do not publish the details until the problem is fixed.</p>
+<ul>
+  <li>Describe what is wrong and how to reproduce it, with the app version and the phone model.</li>
+  <li>The developer confirms receipt within 7 days, checks the problem and tells you whether it is confirmed; the fix for a confirmed vulnerability comes in the next update.</li>
+  <li>Fixes are made only for the latest version — on Google Play, or as the latest APK the developer sends.</li>
+  <li>There are no bounties. If you wish, the developer will thank you in the update notes.</li>
+  <li>Not counted as vulnerabilities: that the backup file is not encrypted (this is by design and stated in the privacy policy), and anything that needs someone else's unlocked phone or root access.</li>
+</ul>
+<p>The contact for such reports is also in the <a href="https://ipolihas.github.io/.well-known/security.txt">security.txt</a> file.</p>
+
+<h2 id="en-docs">5. Documents</h2>
+<ul>
+  <li><a href="https://ipolihas.github.io/privacy/">Privacy policy</a> — what the app stores, when data leaves the phone, your rights;</li>
+  <li><a href="https://ipolihas.github.io/terms/">Terms of use</a>;</li>
+  <li><a href="https://ipolihas.github.io/coach-privacy/">Coach's data guide</a> — how to keep players' data lawfully, with consent forms (in Ukrainian, with a short English summary).</li>
+</ul>
+<p>Club Manager is developed by Ivan Polihas, individual entrepreneur (FOP), Ukraine · <a href="mailto:ivpolihas@gmail.com">ivpolihas@gmail.com</a></p>
+<p>The Ukrainian version of this page is the main one; the English version matches it.</p>
+</div>
+
+<footer>
+<p>Club Manager · ФОП Полігас Іван Миколайович · <a href="mailto:ivpolihas@gmail.com">ivpolihas@gmail.com</a></p>
+<p><a href="https://ipolihas.github.io/">Головна · <span lang="en">Home</span></a><br>
+<a href="https://ipolihas.github.io/privacy/">Політика конфіденційності · <span lang="en">Privacy policy</span></a><br>
+<a href="https://ipolihas.github.io/terms/">Умови використання · <span lang="en">Terms of use</span></a><br>
+<a href="https://ipolihas.github.io/coach-privacy/">Пам'ятка тренеру · <span lang="en">Coach's data guide</span></a></p>
+</footer>
+
+</main>
+</body>
+</html>

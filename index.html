@@ -3,27 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Club Manager</title>
+<meta name="description" content="Club Manager — застосунок для тренера аматорської футбольної команди: склад, явка, матчі, статистика, оплата і штрафи. Працює без інтернету, дані зберігаються на телефоні. Скоро в Google Play.">
+<link rel="canonical" href="https://ipolihas.github.io/">
 <style>
-  :root { --ink: #191C20; --muted: #44474E; --navy: #15335E; --gold: #7D5F00; --bg: #F9F9FF; }
-  @media (prefers-color-scheme: dark) { :root { --ink: #E0E2EC; --muted: #C4C6D0; --navy: #A9C7FF; --gold: #E8C349; --bg: #101720; } }
+  :root {
+    color-scheme: light dark;
+    --ink: #191C20; --muted: #44474E; --navy: #15335E; --gold: #7D5F00;
+    --bg: #F9F9FF; --panel: #EDF0F8; --line: #C4C6D0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #E0E2EC; --muted: #C4C6D0; --navy: #A9C7FF; --gold: #E8C349; --bg: #101720; --panel: #1A2230; --line: #44474E; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
-  h1 { font-size: 32px; margin: 0 0 8px; color: var(--navy); }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; color: var(--navy); }
+  h2 { font-size: 20px; line-height: 1.3; margin: 32px 0 8px; color: var(--navy); }
   p { margin: 8px 0; }
   .muted { color: var(--muted); }
-  a { color: var(--navy); }
+  .soon { display: inline-block; margin: 20px 0 6px; padding: 10px 20px; border: 2px solid var(--gold); border-radius: 999px; color: var(--navy); font-weight: 700; }
+  .developer { margin-top: 24px; }
+  a { color: var(--navy); overflow-wrap: anywhere; }
   ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  hr { border: 0; border-top: 2px solid var(--gold); margin: 40px 0; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
 </style>
 </head>
 <body>
 <main>
+
+<div id="uk">
 <h1>Club Manager</h1>
-<p class="muted">Склад, явка, матчі та статистика аматорської футбольної команди. Працює без інтернету, дані лишаються на телефоні.</p>
+<p class="muted">Склад, явка, матчі та статистика аматорської футбольної команди. Працює без інтернету: дані зберігаються на телефоні, а застосунок сам нічого нікуди не надсилає.</p>
+
+<p class="soon">Скоро в Google Play</p>
+<p class="muted">Зараз триває закрите тестування. Щоб стати тестувальником, напишіть на <a href="mailto:ivpolihas@gmail.com">ivpolihas@gmail.com</a>: розробник додасть вас і надішле посилання на Google Play. Як це працює і як отримати файл APK, пояснює <a href="https://ipolihas.github.io/support/#uk-install">сторінка підтримки</a>. Потрібен Android 8.0 або новіший.</p>
+
+<h2>Що вміє</h2>
 <ul>
-  <li><a href="https://github.com/ipolihas/ClubManager/releases">Завантажити останню версію (APK)</a></li>
-  <li><a href="privacy/">Політика конфіденційності · Privacy policy</a></li>
+  <li>Явка на тренування й матчі двома дотиками і відвідуваність кожного за сезон.</li>
+  <li>Склад на гру на схемі й картинка складу з емблемою клубу — для чату команди.</li>
+  <li>Заявка на матч у PDF для судді чи федерації.</li>
+  <li>Голи, асисти, заміни й картки з хвилинами. Протокол федерації заповнює матч сам.</li>
+  <li>Статистика за сезон і за всю історію, а ще — як команда грає з гравцем на полі і без нього.</li>
+  <li>Оплата за матч, бонуси й штрафи з розрахунком після кожного матчу.</li>
+  <li>Нагадування про склад напередодні гри і про явку перед тренуванням.</li>
 </ul>
+
+<h2>Ваші дані</h2>
+<ul>
+  <li>Усе зберігається на вашому телефоні, а якщо ввімкнено резервне копіювання Android — ще й у наскрізно зашифрованій копії у вашому Google-акаунті. У застосунку немає навіть дозволу на доступ до інтернету.</li>
+  <li>Без реєстрації, реклами й аналітики.</li>
+  <li>Розробник не отримує даних вашої команди. Резервну копію ви робите самі, коли захочете: зберігаєте у файл або надсилаєте собі.</li>
+</ul>
+
+<h2>Документи</h2>
+<ul>
+  <li><a href="https://ipolihas.github.io/privacy/">Політика конфіденційності</a></li>
+  <li><a href="https://ipolihas.github.io/terms/">Умови використання</a></li>
+  <li><a href="https://ipolihas.github.io/support/">Підтримка й часті питання</a></li>
+  <li><a href="https://ipolihas.github.io/coach-privacy/">Пам'ятка тренеру: дані гравців і шаблони згоди</a></li>
+</ul>
+
+<p class="developer">Розробник: ФОП Полігас Іван Миколайович, Україна · <a href="mailto:ivpolihas@gmail.com">ivpolihas@gmail.com</a></p>
+</div>
+
+<hr>
+
+<div id="en" lang="en">
+<h2>Club Manager in English</h2>
+<p>Club Manager is an Android app for coaches of amateur football teams: squad, attendance, matches, statistics, pay and fines. It works without the internet: the data is kept on the phone (and, if Android backup is on, in an end-to-end encrypted copy in your Google account), and the app itself sends nothing anywhere — it does not even have permission to access the internet. No sign-up, no ads, no analytics. You make backups yourself whenever you like, saved to a file or sent to yourself.</p>
+<p><strong>Coming soon to Google Play.</strong> Closed testing is under way: to become a tester, write to <a href="mailto:ivpolihas@gmail.com">ivpolihas@gmail.com</a>. Android 8.0 or later.</p>
+<ul>
+  <li><a href="https://ipolihas.github.io/privacy/#en">Privacy policy</a></li>
+  <li><a href="https://ipolihas.github.io/terms/#en">Terms of use</a></li>
+  <li><a href="https://ipolihas.github.io/support/#en">Support and frequent questions</a></li>
+  <li><a href="https://ipolihas.github.io/coach-privacy/#en">Coach's data guide</a> (in Ukrainian, with a short English summary)</li>
+</ul>
+<p>Developer: Ivan Polihas, individual entrepreneur (FOP), Ukraine · <a href="mailto:ivpolihas@gmail.com">ivpolihas@gmail.com</a></p>
+</div>
+
+<footer>
+<p>Club Manager · ФОП Полігас Іван Миколайович · <a href="mailto:ivpolihas@gmail.com">ivpolihas@gmail.com</a></p>
+</footer>
+
 </main>
 </body>
 </html>

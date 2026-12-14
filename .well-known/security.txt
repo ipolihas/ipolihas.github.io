@@ -1,0 +1,5 @@
+Contact: mailto:ivpolihas@gmail.com
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: uk, en
+Canonical: https://ipolihas.github.io/.well-known/security.txt
+Policy: https://ipolihas.github.io/support/#security
